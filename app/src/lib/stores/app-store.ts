@@ -8930,6 +8930,13 @@ export class AppStore extends TypedBaseStore<IAppState> {
   ): Promise<RebaseResult> {
     const progressCallback =
       this.getMultiCommitOperationProgressCallBack(repository)
+    const { multiCommitOperationState } =
+      this.repositoryStateCache.get(repository)
+    const commits =
+      multiCommitOperationState?.operationDetail.kind ===
+      MultiCommitOperationKind.Rebase
+        ? multiCommitOperationState.operationDetail.commits
+        : []
     const gitStore = this.gitStoreCache.get(repository)
     const result = await gitStore.performFailableOperation(
       () => rebase(repository, baseBranch, targetBranch, progressCallback),
@@ -8939,6 +8946,7 @@ export class AppStore extends TypedBaseStore<IAppState> {
           repository,
           baseBranch,
           targetBranch,
+          commits,
         },
       }
     )

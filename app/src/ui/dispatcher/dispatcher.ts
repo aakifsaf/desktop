@@ -1648,6 +1648,7 @@ export class Dispatcher {
       // be shown through the default error handling infrastructure, so we can
       // just abandon the rebase for now
       this.endMultiCommitOperation(repository)
+      this.closePopup(PopupType.MultiCommitOperation)
     }
   }
 
@@ -2524,10 +2525,12 @@ export class Dispatcher {
         )
 
       case RetryActionType.Rebase:
-        return this.rebase(
+        return this.startRebase(
           retryAction.repository,
           retryAction.baseBranch,
-          retryAction.targetBranch
+          retryAction.targetBranch,
+          retryAction.commits,
+          { continueWithForcePush: true }
         )
       case RetryActionType.CherryPick:
         return this.cherryPick(

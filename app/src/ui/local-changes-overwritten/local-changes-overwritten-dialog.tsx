@@ -161,6 +161,8 @@ export class LocalChangesOverwrittenDialog extends React.Component<
 
     if (createdStash) {
       await dispatcher.performRetry(retryAction)
+    } else if (retryAction.type === RetryActionType.Rebase) {
+      dispatcher.closePopup(PopupType.MultiCommitOperation)
     }
   }
 

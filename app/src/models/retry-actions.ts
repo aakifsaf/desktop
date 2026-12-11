@@ -50,6 +50,7 @@ export type RetryAction =
       repository: Repository
       baseBranch: Branch
       targetBranch: Branch
+      commits: ReadonlyArray<CommitOneLine>
     }
   | {
       type: RetryActionType.CherryPick
